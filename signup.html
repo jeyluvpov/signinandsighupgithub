@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign up for GitHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="signup-page">
+    <div style="width: 100%; max-width: 440px; text-align: right; margin-bottom: 20px; font-size: 14px; padding-right: 20px;">
+        Already have an account? <a href="signin.html">Sign in →</a>
+    </div>
+
+    <div class="container">
+        <h1>Sign up for GitHub</h1>
+        
+        <button class="social-btn"><i class="fa-brands fa-google" style="color: #DB4437;"></i> Continue with Google</button>
+        <button class="social-btn"><i class="fa-brands fa-apple"></i> Continue with Apple</button>
+
+        <div class="divider">or</div>
+
+        <form>
+            <div class="form-group">
+                <label>Email *</label>
+                <input type="email" placeholder="Email" required>
+            </div>
+            <div class="form-group">
+                <label>Password *</label>
+                <input type="password" id="password-input" placeholder="Password" required>
+                <div class="hint">At least 8 characters including a number.</div>
+                <div class="error-message" id="password-error"></div>
+            </div>
+            <div class="form-group">
+                <label>Username *</label>
+                <input type="text" placeholder="Username" required>
+            </div>
+            <div class="form-group">
+                <label>Your Country/Region *</label>
+                <select>
+                    <option>Thailand</option>
+                    <option>United States</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary btn-signup">Create account</button>
+        </form>
+    </div>
+    <script>
+        document.querySelector('form').addEventListener('submit', function(event) {
+            const passwordInput = document.getElementById('password-input');
+            const passwordError = document.getElementById('password-error');
+            const passwordValue = passwordInput.value;
+            let errors = [];
+
+            if (passwordValue.length < 8) {
+                errors.push('Password must be at least 8 characters long.');
+            }
+            if (!/\d/.test(passwordValue)) {
+                errors.push('Password must include at least one number.');
+            }
+
+            if (errors.length > 0) {
+                passwordError.textContent = errors.join(' ');
+                passwordError.style.display = 'block';
+                event.preventDefault();
+            } else {
+                passwordError.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
